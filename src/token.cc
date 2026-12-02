@@ -92,6 +92,8 @@ Flag_Token::Flag_Token(
 	  flag_char(flag_char_),
 	  name(name_)
 {
+	TRACE_FUNCTION();
+	TRACE("flag_char_= %s", frmt("%c", flag_char_));
 	assert(is_placed_flag_char(flag_char_));
 }
 

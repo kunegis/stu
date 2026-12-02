@@ -1,17 +1,25 @@
-* %include -<X> list.dir
-* %include -<X> list.dir/
-* %include -<X> list.dir/bbb.stu
+* 2.20-2000: make it work
+
 * %include --cd list.dir/
 * %include --cd list.dir/bbb.stu
+* %include -d list.dir
+* %include -d list.dir/
+* %include -d list.dir/bbb.stu
 
-$ stu -<X> dir/main.stu # Like first cd'ing to dir/ # maybe use -d
+$ stu -d dir/main.stu # Like first cd'ing to dir/
 
-* %include -X # invalid flag
+* %include -o # invalid flag
+* %include --optional # invalid flag
 * %include - # error
 * %include -- # error
 * %include "-X.stu"
 * %include '-X.stu'
 * %include \-X.stu
+
+A: -d B; # invalid before dependency
+-d A: B; # invalid before target
+A: --cd B; # invalid before dependency
+--cd A: B; # invalid before target
 
 * manpage
 

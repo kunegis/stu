@@ -38,12 +38,13 @@ enum
 	I_RESULT_NOTIFY,      /* -*                                          */
 	I_RESULT_COPY,        /* -%                                          */
 	I_PHASE_B,            /* -&                                          */
+	I_CD,                 /* -d                                          */
 
 	/* Counts */
 	C_ALL,
 	C_COMMON_PLACED =  2, /* Flags that can appear in front of target or dependency */
 	C_CACHE         =  9, /* Flags used for caching */
-	C_WORD          = 10, /* Flags stored in Hash_*_Dep */
+	C_WORD          = 10, /* Flags stored in Hash_Dep */
 
 	/*
 	 * Flag bits to be ORed together
@@ -95,6 +96,9 @@ enum
 	F_PHASE_B               = 1 << I_PHASE_B,
 	/* A parent is in phase B */
 
+	F_CD                    = 1 << I_CD,
+	/* Only used by %include: cd to the file's directory */
+
 	/* Aggregates */
 	F_ALL           = (1 << C_ALL) - 1,
 	F_COMMON_PLACED = (1 << C_COMMON_PLACED) - 1,
@@ -102,17 +106,18 @@ enum
 	F_WORD          = (1 << C_WORD) - 1,
 	F_ATTRIBUTE     = F_NEWLINE | F_NULL | F_CODE,
 	F_RESULT        = F_RESULT_NOTIFY | F_RESULT_COPY,
-	F_PLACED_OBJECT = F_PERSISTENT | F_OPTIONAL | F_NO_FOLLOW | F_ATTRIBUTE,
+	F_PLACED_OBJECT       = F_PERSISTENT | F_OPTIONAL | F_NO_FOLLOW | F_ATTRIBUTE,
 	F_PLACED_OBJECT_PHONY = F_PERSISTENT | F_OPTIONAL | F_ATTRIBUTE,
 	F_PLACED_DEPENDENCY= F_PERSISTENT | F_OPTIONAL | F_TRIVIAL
 		| F_NEWLINE | F_NULL | F_CODE,
-	F_PLACED= F_PLACED_OBJECT | F_PLACED_DEPENDENCY,
+	F_PLACED_DIRECTIVE    = F_CD,
+	F_PLACED= F_PLACED_OBJECT | F_PLACED_DEPENDENCY | F_PLACED_DIRECTIVE,
 	F_UNPLACED= F_ALL & ~F_PLACED,
 };
 
 constexpr Index I_ERR= UINT_MAX;
 
-constexpr const char flag_chars[]= "pot[@$n0CP<*%&";
+constexpr const char flag_chars[]= "pot[@$n0CP<*%&d";
 static_assert(sizeof(flag_chars) == C_ALL + 1, "Keep in sync with Flags");
 
 class Flag_Info
